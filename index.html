@@ -142,6 +142,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <script>/* Standalone runtime: replaces the Claude page services with on-device storage, so the app runs in any browser without an account.
    Audits -> IndexedDB (fallback localStorage), photos -> IndexedDB blobs, files -> share sheet / download. */
 (() => {
+  window.__SA_ONE_USER = true;
   const XLSX_T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   const mem = {audits: {}, photos: {}}, urls = {}, subs = [];
   let idb = null, mode = 'idb';
@@ -280,7 +281,7 @@ const TX = {
   eqNo: 'رقم المعدة (ساب)', d5n: 'رقم أمر D5 المُدقَّق', d5d: 'تاريخ تنفيذ آخر D5', d3n: 'رقم أمر D3 المُدقَّق', d3d: 'تاريخ تنفيذ آخر D3', d1n: 'رقم أمر D1 المُدقَّق (إن وُجد)', d1o: 'عدد أوامر D1 المفتوحة', allY: 'تعليم الباقي ✓ مطابق',
   genPh: 'صور عامة للموقع', eqPh: 'صور عامة للمعدة', phHint: 'صورة لوحة المعدة وصورة عامة للموقع على الأقل.', resG: 'نتيجة البنود العامة', resE: 'نتيجة المعدة', delEq: 'حذف هذه المعدة', saveBack: 'حفظ والعودة للتدقيق',
   yes: '✓ مطابق', no: '✗ غير مطابق', na: 'غ.م', d1in: 'رقم أمر D1 في ساب', what: 'ماذا وجدت؟ (القراءة، الموقع، التفاصيل)', addPh: 'إضافة صورة', noUp: 'رفع الصور غير متاح لصلاحيتك.', d5s: 'الفحص D5', d3s: 'الصيانة D3', unans: 'بنود ناقصة',
-  eqScore: 'الدرجة', uploading: (a, b) => `جارٍ رفع ${a} من ${b}…`, upFail: 'تعذّر رفع صورة: ', delEqQ: 'حذف المعدة؟', delEqP: 'ستُحذف إجاباتها وصورها من هذا التدقيق.', del: 'حذف', delDQ: 'حذف المسودة؟', delDP: 'لا يمكن التراجع عن الحذف.', delFail: 'تعذّر الحذف',
+  eqScore: 'الدرجة', uploading: (a, b) => `جارٍ رفع ${a} من ${b}…`, upFail: 'تعذّر رفع صورة: ', delEqQ: 'حذف المعدة؟', delEqP: 'ستُحذف إجاباتها وصورها من هذا التدقيق.', del: 'حذف', delDQ: 'حذف المسودة؟', delDP: 'لا يمكن التراجع عن الحذف.', delAud: 'حذف التدقيق', delAQ: 'حذف هذا التدقيق المرسل؟', selDel: 'تحديد للحذف', selDrafts: 'تحديد كل المسودات', selAll: 'تحديد الكل', selNone: 'إلغاء التحديد', selDone: 'إنهاء', delSel: n => `حذف المحدد (${n})`, delNQ: n => `حذف ${n} من التدقيقات؟`, delNP: 'تُحذف نهائيًا ولا يمكن استرجاعها. ملفات Excel التي نزلتها سابقًا لا تتأثر.', delDone: n => `حُذف ${n}`, selHint: 'اضغط على التدقيقات التي تريد حذفها.', delFail: 'تعذّر الحذف',
   saved: 'محفوظ ✓', unsaved: 'غير محفوظ', saving: 'جارٍ الحفظ…', full: 'المساحة ممتلئة', saveErr: 'تعذّر الحفظ، سيُعاد', loadErr: 'تعذّر تحميل التدقيقات', noMatch: 'لا توجد تدقيقات تطابق الاختيار.', dlErr: 'تعذّر التنزيل: ', auditor: 'مدقق', lang: 'English',
   st: {ok: 'ملتزم', late: 'متأخر', none: 'لا يوجد سجل', na: 'غ.م'}, rt: {ex: 'ممتاز', gd: 'جيد', ac: 'مقبول', wk: 'ضعيف', cr: 'حرج'}, sev: {C: 'عالية', M: 'متوسطة', N: 'منخفضة'},
   blk: {F: 'الفحص الميداني للمعدة', D5: 'التوثيق في ساب — أمر الفحص D5', D3: 'التوثيق في ساب — أمر الصيانة الوقائية D3', D1: 'التوثيق في ساب — أوامر الصيانة التصحيحية D1', G: 'بنود عامة على مستوى المحطة'},
@@ -307,7 +308,7 @@ const TX = {
   eqNo: 'Equipment no. (SAP)', d5n: 'D5 order audited', d5d: 'Last D5 date', d3n: 'D3 order audited', d3d: 'Last D3 date', d1n: 'D1 order audited (if any)', d1o: 'Open D1 orders', allY: 'Mark the rest ✓ compliant',
   genPh: 'General site photos', eqPh: 'General equipment photos', phHint: 'At least a nameplate photo and a general site photo.', resG: 'General items result', resE: 'Equipment result', delEq: 'Delete this equipment', saveBack: 'Save and return to audit',
   yes: '✓ Compliant', no: '✗ Non-compliant', na: 'N/A', d1in: 'D1 order no. in SAP', what: 'What did you find? (reading, location, details)', addPh: 'Add photo', noUp: 'Your access level can’t upload photos.', d5s: 'D5 inspection', d3s: 'D3 maintenance', unans: 'unanswered',
-  eqScore: 'score', uploading: (a, b) => `Uploading ${a} of ${b}…`, upFail: 'Photo upload failed: ', delEqQ: 'Delete equipment?', delEqP: 'Its answers and photos will be removed from this audit.', del: 'Delete', delDQ: 'Delete draft?', delDP: 'This can’t be undone.', delFail: 'Delete failed',
+  eqScore: 'score', uploading: (a, b) => `Uploading ${a} of ${b}…`, upFail: 'Photo upload failed: ', delEqQ: 'Delete equipment?', delEqP: 'Its answers and photos will be removed from this audit.', del: 'Delete', delDQ: 'Delete draft?', delDP: 'This can’t be undone.', delAud: 'Delete audit', delAQ: 'Delete this sent audit?', selDel: 'Select to delete', selDrafts: 'Select all drafts', selAll: 'Select all', selNone: 'Clear', selDone: 'Done', delSel: n => `Delete selected (${n})`, delNQ: n => `Delete ${n} audit(s)?`, delNP: 'They are deleted permanently. Excel files you already downloaded are not affected.', delDone: n => `${n} deleted`, selHint: 'Tap the audits you want to delete.', delFail: 'Delete failed',
   saved: 'Saved ✓', unsaved: 'Not saved', saving: 'Saving…', full: 'Storage full', saveErr: 'Save failed, retrying', loadErr: 'Couldn’t load audits', noMatch: 'No audits match the selection.', dlErr: 'Download failed: ', auditor: 'Auditor', lang: 'العربية',
   st: {ok: 'Compliant', late: 'Overdue', none: 'No record', na: 'N/A'}, rt: {ex: 'Excellent', gd: 'Good', ac: 'Acceptable', wk: 'Weak', cr: 'Poor'}, sev: {C: 'High', M: 'Medium', N: 'Low'},
   blk: {F: 'Field inspection of the equipment', D5: 'SAP documentation — D5 inspection order', D3: 'SAP documentation — D3 preventive maintenance order', D1: 'SAP documentation — D1 corrective orders', G: 'General station-level items'},
@@ -379,6 +380,9 @@ function findings(au, lg) {
 const pct = v => v === null || v === undefined ? '—' : Math.round(v * 100) + '%';
 
 /* ---------- persistence ---------- */
+const OWNER = 'u_z4JoiFqyczldhDxtL6PZCQ';
+/* delete: the owner (or the only user of an on-device copy) can delete any audit; others only their own drafts */
+function canDel(au) { return !!db && !!au && (window.__SA_ONE_USER || me === OWNER || (au.by === me && au.status !== 'sent')); }
 function editable(au) { return !!db && au && au.status !== 'sent' && (au.by === me || canAdmin || !au.by); }
 function touch() { if (!cur) return; cur.updated = Date.now(); dirty = true; setSave('unsaved'); clearTimeout(touch.t); touch.t = setTimeout(flush, 900); refreshHead(); }
 async function flush() {
@@ -414,7 +418,13 @@ function home() {
   }
   if (!loaded) h += `<div class="empty" id="ld">${t('loadingA')}</div>`;
   else if (!list.length) h += `<div class="empty">${view.tab === 'mine' ? t('emptyMine') : t('emptyAll')}</div>`;
+  const sel = view.sel;
+  if (loaded && list.some(canDel)) h += sel
+    ? `<div class="card" style="position:sticky;top:64px;z-index:5"><p class="note" style="margin:0 0 8px">${t('selHint')}</p><div class="fl"><button class="pri" id="delSel" style="background:var(--bad)" ${sel.size ? '' : 'disabled'}>${t('delSel')(sel.size)}</button><button class="ghost" id="selDrafts">${t('selDrafts')}</button><button class="ghost" id="selAll">${t('selAll')}</button><button class="ghost" id="selDone">${t('selDone')}</button></div></div>`
+    : `<div style="display:flex;justify-content:flex-end;margin:0 0 8px"><button class="ghost" id="selOn" style="min-height:38px;font-size:14px;color:var(--bad)">${t('selDel')}</button></div>`;
   h += '<div class="list">' + list.map(a => { const c = auditCalc(a);
+    if (sel) { const ok = canDel(a), on = sel.has(a.id);
+      return `<button class="it" data-sel="${esc(a.id)}" ${ok ? '' : 'disabled style="opacity:.45"'} aria-pressed="${on}" style="${on ? 'outline:3px solid var(--bad);outline-offset:-3px' : ''}"><div class="sc" style="background:${on ? 'var(--bad)' : 'var(--na)'};color:${on ? '#fff' : 'inherit'};font-size:22px">${on ? '✓' : ''}</div><div class="t"><b>${esc(a.station || t('noName'))}</b><span>${esc(a.dept || '')} · ${esc(a.date || '')} · ${c.assets} ${t('eq')} · ${c.nx} ${t('fnd')}</span></div><span class="chip ${a.status === 'sent' ? 'sent' : ''}">${a.status === 'sent' ? t('sent') : t('draft')}</span></button>`; }
     return `<button class="it" data-open="${esc(a.id)}"><div class="sc r-${esc(c.r)}">${c.score ?? '—'}<small>${esc(rT(c.r) || t('draft'))}</small></div><div class="t"><b>${esc(a.station || t('noName'))}</b><span>${esc(a.dept || '')} · ${esc(a.date || '')} · ${c.assets} ${t('eq')} · ${c.nx} ${t('fnd')}${view.tab === 'all' ? ' · ' + esc(names[a.by] || '') : ''}</span></div><span class="chip ${a.status === 'sent' ? 'sent' : ''}">${a.status === 'sent' ? t('sent') : t('draft')}</span></button>`; }).join('') + '</div>';
   if (dl && loaded && Object.keys(audits).length) {
     const ds = [...new Set(Object.values(audits).map(a => a.dept).filter(Boolean))].sort();
@@ -425,7 +435,7 @@ function home() {
       <div><label for="xl">${t('fileLang')}</label><select id="xl"><option value="ar" ${LG === 'ar' ? 'selected' : ''}>العربية</option><option value="en" ${LG === 'en' ? 'selected' : ''}>English</option></select></div></div>
       <button class="accb" id="xall" style="width:100%;margin-top:12px">${t('dlFu')}</button></div>`;
   }
-  if (db) h += `<button class="pri fab" id="new">${t('newA')}</button>`;
+  if (db && !sel) h += `<button class="pri fab" id="new">${t('newA')}</button>`;
   $('#app').innerHTML = h;
   resolveNames(Object.values(audits).map(a => a.by));
 }
@@ -462,7 +472,7 @@ function auditView() {
   h += `<div class="card"><h2>${t('plan')} (${fs.length})</h2>` + (fs.length ? fs.map(x => `<div class="fd ${x.sev}"><p><span class="chip ${x.sev}">${t('sev')[x.sev]} · ${x.s}</span> <b>${esc(x.cls)} — ${esc(x.no)}</b> ${x.a.cls === 'GEN' ? '' : `<span class="chip lv${x.lv}">${t('lv')[x.lv]}</span>`}</p><p>${esc(x.t)}</p><p class="note">${t('ty')[x.ty]} · ${t('cons')} ${x.C} × ${t('lik')} ${x.L} · ${x.d1 ? t('d1') + ': ' + esc(x.d1) : `<span style="color:var(--bad)">${t('noD1')}</span>`} · ${x.ph} ${t('photosN')} · ${t('due')} ${esc(x.due)} (${t('ddN')(x.days)})${x.txt ? ' · ' + esc(x.txt) : ''}</p></div>`).join('') : `<p class="note">${t('noF')}</p>`) + '</div>';
   if (ed) h += `<div class="card"><h2>${t('send')}</h2><div id="chk"></div><button class="pri" id="send" style="width:100%">${t('sendBtn')}</button><p class="note">${t('sendNote')}</p></div>`;
   if (dl && !view.justSent) h += `<div class="card"><h2>${t('fuTitle')}</h2>${fuControls('')}</div>`;
-  if (ed && cur.by === me) h += `<button class="ghost" id="del" style="width:100%;margin-top:10px;color:var(--bad)">${t('delDraft')}</button>`;
+  if (canDel(cur)) h += `<button class="ghost" id="del" style="width:100%;margin-top:10px;color:var(--bad)">${cur.status === 'sent' ? t('delAud') : t('delDraft')}</button>`;
   $('#app').innerHTML = h; refreshHead(); paintMail();
 }
 function crTable(c) {
@@ -873,6 +883,15 @@ document.addEventListener('click', e => {
   if (b.id === 'lang') { LG = LG === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('qc-lang', LG); } catch (x) {} applyLang(); return render(); }
   if (d.tab) { view.tab = d.tab; return home(); }
   if (d.open) return openAudit(d.open);
+  if (b.id === 'selOn') { view.sel = new Set(); return home(); }
+  if (b.id === 'selDone') { view.sel = null; return home(); }
+  if (d.sel && view.sel) { view.sel.has(d.sel) ? view.sel.delete(d.sel) : view.sel.add(d.sel); return home(); }
+  if (b.id === 'selDrafts' && view.sel) { Object.values(audits).filter(a => a.status !== 'sent' && canDel(a) && (view.tab === 'all' || a.by === me)).forEach(a => view.sel.add(a.id)); return home(); }
+  if (b.id === 'selAll' && view.sel) { Object.values(audits).filter(a => canDel(a) && (view.tab === 'all' || a.by === me)).forEach(a => view.sel.add(a.id)); return home(); }
+  if (b.id === 'delSel' && view.sel && view.sel.size) { const n = view.sel.size; $('#sheet').innerHTML = `<div class="sheet" id="sh"><div class="in"><h2 style="margin-top:0">${t('delNQ')(n)}</h2><p>${t('delNP')}</p><div class="fl"><button class="pri" id="delSelOk" style="background:var(--bad)">${t('del')}</button><button class="ghost" data-close>${t('cancel')}</button></div></div></div>`; return; }
+  if (b.id === 'delSelOk' && view.sel) { const ids = [...view.sel].filter(id => canDel(audits[id])); let fails = 0;
+    $('#sheet').innerHTML = ''; ids.forEach(id => delete audits[id]); view.sel = null; home();
+    Promise.all(ids.map(id => db.doc('audits/' + id).delete().catch(() => { fails++; }))).then(() => toast(fails ? t('delFail') : t('delDone')(ids.length))); return; }
   if (b.id === 'new') return newAudit();
   if (d.go === 'home') { flush(); cur = null; return go({v: 'home'}); }
   if (d.go === 'audit') { flush(); return go({v: 'audit', id: cur.id}); }
@@ -892,8 +911,8 @@ document.addEventListener('click', e => {
   const confirmBox = (q, p, id) => { $('#sheet').innerHTML = `<div class="sheet" id="sh"><div class="in"><h2 style="margin-top:0">${q}</h2><p>${p}</p><div class="fl"><button class="pri" id="${id}" style="background:var(--bad)">${t('del')}</button><button class="ghost" data-close>${t('cancel')}</button></div></div></div>`; };
   if (b.id === 'delA') return confirmBox(t('delEqQ'), t('delEqP'), 'delAok');
   if (b.id === 'delAok') { cur.assets = cur.assets.filter(a => a.k !== view.k); touch(); return go({v: 'audit', id: cur.id}); }
-  if (b.id === 'del') return confirmBox(t('delDQ'), t('delDP'), 'delok');
-  if (b.id === 'delok') { const id = cur.id; clearTimeout(touch.t); dirty = false; cur = null; delete audits[id]; db.doc('audits/' + id).delete().catch(() => toast(t('delFail'))); return go({v: 'home'}); }
+  if (b.id === 'del') return confirmBox(cur.status === 'sent' ? t('delAQ') : t('delDQ'), t('delDP'), 'delok');
+  if (b.id === 'delok') { if (!canDel(cur)) return; const id = cur.id; clearTimeout(touch.t); dirty = false; cur = null; delete audits[id]; db.doc('audits/' + id).delete().catch(() => toast(t('delFail'))); return go({v: 'home'}); }
   if (b.id === 'send') { const p = sendChecks(); if (p.length) { $('#chk').innerHTML = `<div class="err"><b>${t('cantSend')}</b><br>` + p.slice(0, 12).map(esc).join('<br>') + (p.length > 12 ? `<br>+${p.length - 12} ${t('more')}` : '') + '</div>'; return; }
     cur.status = 'sent'; cur.sentAt = Date.now(); touch(); flush(); view.justSent = true; auditView(); scrollTo(0, 0); return mailReport(JSON.parse(JSON.stringify(cur))); }
   if (b.id === 'remail') return mailReport(JSON.parse(JSON.stringify(cur)));
