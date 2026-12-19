@@ -182,7 +182,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     if (!idb) { const s = lsGet('qc-audits'); mode = s !== null || lsSet('qc-test', '1') ? 'ls' : 'mem'; if (s) { try { Object.assign(mem.audits, JSON.parse(s)); } catch (e) {} } }
     if (mode !== 'idb') addEventListener('DOMContentLoaded', banner); if (mode !== 'idb' && document.body) banner();
-    if (!lsGet('qc-name')) askName();
   })();
   function banner() {
     if (document.getElementById('sa-warn')) return;
@@ -286,7 +285,7 @@ const TX = {
   findings: 'ملاحظات', crit: 'عالية الخطورة', d5c: 'الالتزام D5', d3c: 'الالتزام D3', capNote: 'وجود ملاحظة عالية الخطورة يجعل التصنيف «مقبول» كحد أقصى.', eqAud: 'المعدات المدققة', noNo: 'بلا رقم', items: 'بند', missing: 'بند ناقص',
   addHint: 'أضف كل معدة وقفت عليها: محول، قاطع، بطاريات…', addEq: '+ إضافة معدة', gen: 'بنود عامة — المحطة', genSub: 'تصاريح العمل، معايرة الأجهزة، تحويل ملاحظات D5', plan: 'الملاحظات وخطة المعالجة', d1: 'أمر D1', noD1: 'بلا رقم أمر D1',
   photosN: 'صورة', due: 'الاستحقاق', noF: 'لا توجد ملاحظات حتى الآن.', send: 'إرسال التدقيق', sendBtn: 'إرسال إلى مراقبة الجودة', sendNote: 'بعد الإرسال يُقفل التدقيق ويُجهَّز التقرير (Excel بالصور) لترسله إلى مراقبة الجودة بالإيميل أو واتساب.', dlThis: 'تنزيل ملف متابعة الملاحظات (Excel)',
-  delDraft: 'حذف المسودة', cantSend: 'لا يمكن الإرسال بعد:', more: 'وأخرى', chkInfo: 'أكمل بيانات التدقيق: الإدارة والمحطة والتاريخ.', chkEq: 'أضف معدة واحدة على الأقل.', chkNo: ': اكتب رقم المعدة من ساب.', chkUn: n => `يوجد ${n} بند بلا إجابة.`,
+  delDraft: 'حذف المسودة', audN: 'اسم المدقق', audNQ: 'اسم المدقق', audNP: 'اكتب اسمك الكامل كما تريده أن يظهر في التقرير وملف المتابعة.', audNGo: 'ابدأ التدقيق', audNReq: 'اسم المدقق مطلوب.', chkAud: 'اكتب اسم المدقق في بيانات التدقيق.', own: 'صلاحية الحذف (المالك)', ownQ: 'رمز المالك', ownP: 'الحذف متاح لمالك التطبيق فقط. أدخل الرمز لتفعيله على هذا الجهاز.', ownGo: 'تفعيل', ownBad: 'الرمز غير صحيح.', ownOn: 'الحذف مفعّل على هذا الجهاز', ownOff: 'إيقاف الحذف', cantSend: 'لا يمكن الإرسال بعد:', more: 'وأخرى', chkInfo: 'أكمل بيانات التدقيق: الإدارة والمحطة والتاريخ.', chkEq: 'أضف معدة واحدة على الأقل.', chkNo: ': اكتب رقم المعدة من ساب.', chkUn: n => `يوجد ${n} بند بلا إجابة.`,
   chkPh: 'أرفق صورة للملاحظة', chkD1: 'اكتب رقم أمر D1 للملاحظة', pick: 'اختر فئة المعدة', cancel: 'إلغاء', manual: 'دليل الصيانة', outMan: 'خارج الدليل — فترات مقترحة', d5every: m => `الفحص D5 ${TX.ar.per(m)}`, per: m => m % 12 === 0 ? (m === 12 ? 'كل سنة' : m === 24 ? 'كل سنتين' : `كل ${m / 12} ${m / 12 <= 10 ? 'سنوات' : 'سنة'}`) : `كل ${m} ${m <= 10 ? 'أشهر' : 'شهرًا'}`, perL: 'الدورية حسب الدليل', audNote: 'ملاحظات المدقق على المعدة', audNoteG: 'ملاحظات المدقق على الموقع', audNoteH: 'اكتب أي ملاحظة عامة لا تخص بندًا محددًا…', d3every: m => `الصيانة D3 ${TX.ar.per(m)}`, d5na: 'الفحص D5 لا ينطبق', d3na: 'الصيانة D3 لا تنطبق',
   eqNo: 'رقم المعدة (ساب)', d5n: 'رقم أمر D5 المُدقَّق', d5d: 'تاريخ تنفيذ آخر D5', d3n: 'رقم أمر D3 المُدقَّق', d3d: 'تاريخ تنفيذ آخر D3', d1n: 'رقم أمر D1 المُدقَّق (إن وُجد)', d1o: 'عدد أوامر D1 المفتوحة', allY: 'تعليم الباقي ✓ مطابق',
   genPh: 'صور عامة للموقع', eqPh: 'صور عامة للمعدة', phHint: 'صورة لوحة المعدة وصورة عامة للموقع على الأقل.', resG: 'نتيجة البنود العامة', resE: 'نتيجة المعدة', delEq: 'حذف هذه المعدة', saveBack: 'حفظ والعودة للتدقيق',
@@ -313,7 +312,7 @@ const TX = {
   findings: 'findings', crit: 'high-risk', d5c: 'D5 compliance', d3c: 'D3 compliance', capNote: 'A high-risk finding caps the rating at “Acceptable”.', eqAud: 'Equipment audited', noNo: 'no number', items: 'items', missing: 'unanswered',
   addHint: 'Add every piece of equipment you inspected: transformer, breaker, batteries…', addEq: '+ Add equipment', gen: 'General items — station', genSub: 'Work permits, instrument calibration, D5 follow-up', plan: 'Findings and action plan', d1: 'D1 order', noD1: 'no D1 order number',
   photosN: 'photo(s)', due: 'due', noF: 'No findings yet.', send: 'Send audit', sendBtn: 'Send to Quality Control', sendNote: 'Once sent, the audit is locked and the report (Excel with photos) is prepared for you to send to Quality Control by email or WhatsApp.', dlThis: 'Download findings follow-up file (Excel)',
-  delDraft: 'Delete draft', cantSend: 'Can’t send yet:', more: 'more', chkInfo: 'Complete the audit details: department, station and date.', chkEq: 'Add at least one piece of equipment.', chkNo: ': enter the equipment number from SAP.', chkUn: n => `${n} item(s) are unanswered.`,
+  delDraft: 'Delete draft', audN: 'Auditor name', audNQ: 'Auditor name', audNP: 'Enter your full name as it should appear in the report and follow-up file.', audNGo: 'Start audit', audNReq: 'The auditor name is required.', chkAud: 'Enter the auditor name in the audit details.', own: 'Delete permission (owner)', ownQ: 'Owner code', ownP: 'Only the app owner can delete. Enter the code to enable it on this device.', ownGo: 'Enable', ownBad: 'Wrong code.', ownOn: 'Delete is enabled on this device', ownOff: 'Turn off delete', cantSend: 'Can’t send yet:', more: 'more', chkInfo: 'Complete the audit details: department, station and date.', chkEq: 'Add at least one piece of equipment.', chkNo: ': enter the equipment number from SAP.', chkUn: n => `${n} item(s) are unanswered.`,
   chkPh: 'attach a photo for', chkD1: 'enter the D1 order number for', pick: 'Choose equipment class', cancel: 'Cancel', manual: 'Manual', outMan: 'Outside the manual — proposed intervals', d5every: m => `D5 inspection ${TX.en.per(m)}`, per: m => m % 12 === 0 ? (m === 12 ? 'every year' : `every ${m / 12} years`) : `every ${m} months`, perL: 'interval per manual', audNote: 'Auditor’s notes on the equipment', audNoteG: 'Auditor’s notes on the site', audNoteH: 'Write any general note that is not tied to one item…', d3every: m => `D3 maintenance ${TX.en.per(m)}`, d5na: 'D5 n/a', d3na: 'D3 n/a',
   eqNo: 'Equipment no. (SAP)', d5n: 'D5 order audited', d5d: 'Last D5 date', d3n: 'D3 order audited', d3d: 'Last D3 date', d1n: 'D1 order audited (if any)', d1o: 'Open D1 orders', allY: 'Mark the rest ✓ compliant',
   genPh: 'General site photos', eqPh: 'General equipment photos', phHint: 'At least a nameplate photo and a general site photo.', resG: 'General items result', resE: 'Equipment result', delEq: 'Delete this equipment', saveBack: 'Save and return to audit',
@@ -398,8 +397,18 @@ function migA(a) {
   a.a = mv(a.a); a.nt = mv(a.nt); a.iv = 2;
 }
 function migrate(au) { if (!au || !(au.assets || []).some(a => (a.iv || 0) < 2)) return au; const c = JSON.parse(JSON.stringify(au)); c.assets.forEach(migA); return c; }
-/* delete: the owner (or the only user of an on-device copy) can delete any audit; others only their own drafts */
-function canDel(au) { return !!db && !!au && (window.__SA_ONE_USER || me === OWNER || (au.by === me && au.status !== 'sent')); }
+/* delete: only the app owner — his Claude account, or any device where he entered the owner code */
+const OWN_K = {salt: 'SMAP94rqfBVeYTxsYX1NkA==', it: 200000, h: '2txU6STQl4R/tfWswC6dtb34UFBwt8eOUo0kywfoSYI='};
+const lsG = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsS = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+let ownerDev = lsG('qc-owner') === OWN_K.h;
+async function ownCheck(code) {
+  const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.trim().toUpperCase()), 'PBKDF2', false, ['deriveBits']);
+  const h = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b(OWN_K.salt), iterations: OWN_K.it}, k, 256));
+  return btoa(String.fromCharCode(...h)) === OWN_K.h;
+}
+const isOwner = () => me === OWNER || ownerDev;
+function canDel(au) { return !!db && !!au && isOwner(); }
+const audName = au => (au && au.aud) || names[au.by] || '';
 function editable(au) { return !!db && au && au.status !== 'sent' && (au.by === me || canAdmin || !au.by); }
 function touch() { if (!cur) return; cur.updated = Date.now(); dirty = true; setSave('unsaved'); clearTimeout(touch.t); touch.t = setTimeout(flush, 900); refreshHead(); }
 async function flush() {
@@ -442,7 +451,7 @@ function home() {
   h += '<div class="list">' + list.map(a => { const c = auditCalc(a);
     if (sel) { const ok = canDel(a), on = sel.has(a.id);
       return `<button class="it" data-sel="${esc(a.id)}" ${ok ? '' : 'disabled style="opacity:.45"'} aria-pressed="${on}" style="${on ? 'outline:3px solid var(--bad);outline-offset:-3px' : ''}"><div class="sc" style="background:${on ? 'var(--bad)' : 'var(--na)'};color:${on ? '#fff' : 'inherit'};font-size:22px">${on ? '✓' : ''}</div><div class="t"><b>${esc(a.station || t('noName'))}</b><span>${esc(a.dept || '')} · ${esc(a.date || '')} · ${c.assets} ${t('eq')} · ${c.nx} ${t('fnd')}</span></div><span class="chip ${a.status === 'sent' ? 'sent' : ''}">${a.status === 'sent' ? t('sent') : t('draft')}</span></button>`; }
-    return `<button class="it" data-open="${esc(a.id)}"><div class="sc r-${esc(c.r)}">${c.score ?? '—'}<small>${esc(rT(c.r) || t('draft'))}</small></div><div class="t"><b>${esc(a.station || t('noName'))}</b><span>${esc(a.dept || '')} · ${esc(a.date || '')} · ${c.assets} ${t('eq')} · ${c.nx} ${t('fnd')}${view.tab === 'all' ? ' · ' + esc(names[a.by] || '') : ''}</span></div><span class="chip ${a.status === 'sent' ? 'sent' : ''}">${a.status === 'sent' ? t('sent') : t('draft')}</span></button>`; }).join('') + '</div>';
+    return `<button class="it" data-open="${esc(a.id)}"><div class="sc r-${esc(c.r)}">${c.score ?? '—'}<small>${esc(rT(c.r) || t('draft'))}</small></div><div class="t"><b>${esc(a.station || t('noName'))}</b><span>${esc(a.dept || '')} · ${esc(a.date || '')} · ${c.assets} ${t('eq')} · ${c.nx} ${t('fnd')}${view.tab === 'all' ? ' · ' + esc(audName(a)) : ''}</span></div><span class="chip ${a.status === 'sent' ? 'sent' : ''}">${a.status === 'sent' ? t('sent') : t('draft')}</span></button>`; }).join('') + '</div>';
   if (dl && loaded && Object.keys(audits).length) {
     const ds = [...new Set(Object.values(audits).map(a => a.dept).filter(Boolean))].sort();
     h += `<div class="card"><h2>${t('fuTitle')}</h2><p class="note" style="margin-top:-6px">${t('fuNote')}</p><div class="grid">
@@ -452,6 +461,7 @@ function home() {
       <div><label for="xl">${t('fileLang')}</label><select id="xl"><option value="ar" ${LG === 'ar' ? 'selected' : ''}>العربية</option><option value="en" ${LG === 'en' ? 'selected' : ''}>English</option></select></div></div>
       <button class="accb" id="xall" style="width:100%;margin-top:12px">${t('dlFu')}</button></div>`;
   }
+  if (loaded && me !== OWNER) h += `<div style="text-align:center;margin:18px 0 110px">${ownerDev ? `<span class="note">🔓 ${t('ownOn')}</span> <button class="ghost" id="ownOff" style="min-height:34px;padding:0 10px;font-size:13px">${t('ownOff')}</button>` : `<button class="ghost" id="ownOn" style="min-height:34px;padding:0 12px;font-size:13px;opacity:.7">🔒 ${t('own')}</button>`}</div>`;
   if (db && !sel) h += `<button class="pri fab" id="new">${t('newA')}</button>`;
   $('#app').innerHTML = h;
   resolveNames(Object.values(audits).map(a => a.by));
@@ -464,8 +474,16 @@ async function resolveNames(ids, quiet) {
 /* ---------- AUDIT ---------- */
 function openAudit(id) { const a = audits[id]; if (!a) return; cur = JSON.parse(JSON.stringify(a)); dirty = false; setSave('saved'); go({v: 'audit', id}); }
 function newAudit() {
+  const o = document.createElement('div'); o.className = 'sheet'; o.id = 'audN';
+  o.innerHTML = `<div class="in" role="dialog" aria-labelledby="audNh"><h2 id="audNh" style="margin:0 0 6px">${t('audNQ')}</h2><p class="note" style="margin:0 0 10px">${t('audNP')}</p><input id="audNi" autocomplete="name" value="${esc(lsG('qc-name') || '')}"><p class="note" id="audNe" style="color:var(--bad);min-height:1.2em;margin:6px 0 0"></p><div class="fl" style="margin-top:8px"><button class="pri" id="audNok" style="flex:1">${t('audNGo')}</button><button class="ghost" id="audNx">${t('cancel')}</button></div></div>`;
+  document.body.appendChild(o); const inp = o.querySelector('#audNi'); setTimeout(() => inp.focus(), 50);
+  const ok = () => { const v = inp.value.trim().replace(/\s+/g, ' '); if (v.length < 3) { o.querySelector('#audNe').textContent = t('audNReq'); inp.focus(); return; } lsS('qc-name', v); o.remove(); startAudit(v); };
+  o.querySelector('#audNok').onclick = ok; inp.onkeydown = e => { if (e.key === 'Enter') ok(); };
+  o.querySelector('#audNx').onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+}
+function startAudit(aud) {
   const id = db.collection('audits').doc().id;
-  cur = {id, v: 1, type: TYPES_AR[0], dept: '', station: '', date: today(), report: '', team: '', rep: '', status: 'draft', by: me, created: Date.now(), updated: Date.now(), assets: [], gen: {k: 'gen', cls: 'GEN', a: {}, nt: {}}};
+  cur = {id, v: 1, type: TYPES_AR[0], dept: '', station: '', date: today(), report: '', aud, team: '', rep: '', status: 'draft', by: me, created: Date.now(), updated: Date.now(), assets: [], gen: {k: 'gen', cls: 'GEN', a: {}, nt: {}}};
   audits[id] = cur; dirty = true; flush(); go({v: 'audit', id});
 }
 function auditView() {
@@ -478,7 +496,7 @@ function auditView() {
   const f = (k, lab, type = 'text') => `<div><label for="f-${k}">${lab}</label><input id="f-${k}" type="${type}" data-f="${k}" value="${esc(cur[k])}" ${dis}></div>`;
   h += `<div class="card"><h2>${t('details')}</h2><div class="grid">
    <div><label for="f-type">${t('type')}</label><select id="f-type" data-f="type" ${dis}>${(typeIdx(cur.type) < 0 && cur.type ? `<option value="${esc(cur.type)}" selected>${esc(cur.type)}</option>` : '') + TYPES_AR.map((v, i) => `<option value="${esc(v)}" ${i === typeIdx(cur.type) ? 'selected' : ''}>${esc(t('types')[i])}</option>`).join('')}</select></div>
-   ${f('dept', t('dept'))}${f('station', t('station'))}${f('date', t('date'), 'date')}${f('report', t('report'))}${f('team', t('team'))}${f('rep', t('rep'))}</div></div>`;
+   ${f('aud', t('audN') + ' *')}${f('dept', t('dept'))}${f('station', t('station'))}${f('date', t('date'), 'date')}${f('report', t('report'))}${f('team', t('team'))}${f('rep', t('rep'))}</div></div>`;
   h += `<div class="card"><h2>${t('result')}</h2><div class="res"><div><b>${c.score ?? '—'}</b>${t('score')}</div><div><b>${esc(rT(c.r) || '—')}</b>${t('rating')}</div><div><b>${c.nx}</b>${t('findings')}</div><div><b>${c.crit}</b>${t('crit')}</div><div><b>${pct(c.sap)}</b>${t('sapDoc')}</div><div><b>${pct(c.d5)}</b>${t('d5c')}</div><div><b>${pct(c.d3)}</b>${t('d3c')}</div></div>${c.crit ? `<p class="note">${t('capNote')}</p>` : ''}${crTable(c)}<p class="note" style="margin-bottom:0">${t('wNote')} <button class="ghost" data-rm style="min-height:34px;padding:0 10px;font-size:13px">${t('rm')}</button></p></div>`;
   h += `<div class="card"><h2>${t('eqAud')} (${cur.assets.length})</h2><div class="list">` + cur.assets.map(a => { const x = assetCalc(cur, a);
     return `<button class="it" data-asset="${esc(a.k)}"><div class="sc r-${esc(x.r)}">${x.score}<small>${esc(rT(x.r))}</small></div><div class="t"><b>${esc(clsS(CLS[a.cls]))} — ${esc(a.no || t('noNo'))}</b><span><span class="chip lv${x.lv}">${t('lv')[x.lv]}</span> ${x.n - x.un}/${x.n} ${t('items')} · ${x.nx} ${t('fnd')}${x.un ? ` · <span style="color:var(--bad)">${x.un} ${t('missing')}</span>` : ''}</span></div></button>`; }).join('') + '</div>' +
@@ -528,6 +546,7 @@ function fuControls(sfx) {
 }
 function sendChecks() {
   const p = [], c = auditCalc(cur);
+  if (!(cur.aud || '').trim()) p.push(t('chkAud'));
   if (!cur.dept || !cur.station || !cur.date) p.push(t('chkInfo'));
   if (!cur.assets.length) p.push(t('chkEq'));
   cur.assets.forEach(a => { if (!a.no) p.push(clsS(CLS[a.cls]) + t('chkNo')); });
@@ -672,7 +691,7 @@ async function followup(list, fname, scope, lg, mode) {
     if (ai) { rr += 2; wr.getRow(rr - 1).addPageBreak && wr.getRow(rr - 1).addPageBreak(); }
     band(P.t + (au.station ? ' — ' + au.station : ''), XC.pri, 15);
     band(P.info, XC.acc);
-    const vals = [ty < 0 ? au.type : TX[lg].types[ty], au.dept, au.station, au.date, au.report, names[au.by] || '', au.team, au.rep, au.sentAt ? fmt(new Date(au.sentAt)) : ''];
+    const vals = [ty < 0 ? au.type : TX[lg].types[ty], au.dept, au.station, au.date, au.report, audName(au), au.team, au.rep, au.sentAt ? fmt(new Date(au.sentAt)) : ''];
     P.fl.forEach((l, k) => { wr.mergeCells(rr, 1, rr, 2); xcell(wr.getCell(rr, 1), l, {b: true, fc: XC.pri, fill: XC.lpri}); wr.mergeCells(rr, 3, rr, NCR); xcell(wr.getCell(rr, 3), vals[k] || '—', {}); wr.getRow(rr).height = 20; rr++; });
     rr++; band(P.res, XC.acc);
     const tv = [c.score ?? '—', c.r ? TX[lg].rt[c.r] : '—', c.assets, c.nx, c.crit, c.sap, c.d5, c.d3];
@@ -801,7 +820,7 @@ async function followup(list, fname, scope, lg, mode) {
   let pn = 0; const want = Math.min(400, rows.filter(x => x.f.ph).length);
   for (const [k, {au, f}] of rows.entries()) {
     const r = N0 + k, nt = (f.a.nt || {})[f.i] || {};
-    const v = ['F-' + String(k + 1).padStart(3, '0'), au.report || '', au.dept || '', au.station || '', pd(au.date), names[au.by] || '', f.cls, f.no, TX[lg].lv[f.lv],
+    const v = ['F-' + String(k + 1).padStart(3, '0'), au.report || '', au.dept || '', au.station || '', pd(au.date), audName(au), f.cls, f.no, TX[lg].lv[f.lv],
       TX[lg].blk[f.blk].replace(F.sap, F.sapS), f.t, f.txt, TX[lg].ty[f.ty], f.C, f.L, f.s, TX[lg].sev[f.sev], f.d1, f.ph ? f.ph + F.ph : F.noPh, pd(f.due),
       '', '', null, F.open, '', '', null, '',
       {formula: `IF(OR(${cSt}${r}=${q(F.closed)},${cDue}${r}=""),"",${cDue}${r}-TODAY())`},
@@ -831,7 +850,7 @@ async function followup(list, fname, scope, lg, mode) {
   [13, 20, 16, 22, 12, 14, 16, 16, 9, 9, 10, 8, 9, 11, 11, 11, 11].forEach((w, i) => wa.getColumn(i + 1).width = w); xtitle(wa, F.ah.length, F.aT, gen);
   F.ah.forEach((h, i) => xcell(wa.getCell(4, i + 1), h, {b: true, fc: XC.w, fill: XC.pri, h: 'center', size: 9})); wa.getRow(4).height = 28;
   list.forEach((au, k) => { const c = auditCalc(au), r = 5 + k, ty = typeIdx(au.type);
-    [au.report, ty < 0 ? au.type : TX[lg].types[ty], au.dept, au.station, pd(au.date), names[au.by] || '', au.team, au.rep, au.status === 'sent' ? F.sent : F.draft, c.assets, c.nx, c.crit, c.score ?? '', c.r ? TX[lg].rt[c.r] : '', c.sap ?? '', c.d5 ?? '', c.d3 ?? '']
+    [au.report, ty < 0 ? au.type : TX[lg].types[ty], au.dept, au.station, pd(au.date), audName(au), au.team, au.rep, au.status === 'sent' ? F.sent : F.draft, c.assets, c.nx, c.crit, c.score ?? '', c.r ? TX[lg].rt[c.r] : '', c.sap ?? '', c.d5 ?? '', c.d3 ?? '']
       .forEach((v, i) => xcell(wa.getCell(r, i + 1), v, {h: i < 4 ? 'start' : 'center', fill: k % 2 ? 'FFEEF3F7' : XC.w, fmt: i === 4 ? 'yyyy-mm-dd' : (i >= 14 ? '0%' : undefined)})); });
   /* equipment */
   const we = wb.addWorksheet(F.s4, {views: vw({state: 'frozen', ySplit: 4}), properties: {tabColor: {argb: XC.acc}}});
@@ -889,7 +908,7 @@ async function mailReport(au) {
     else { if (bytes.length > 700000) throw {code: 'too_big'}; let b = ''; for (let i = 0; i < bytes.length; i += 32768) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); att = {content: btoa(b), filename: fname, mimeType: mt}; }
     const c = auditCalc(au);
     const body = ['السلام عليكم م. فارس،', '', 'تم إرسال تدقيق ميداني جديد من التطبيق:', 'الإدارة: ' + (au.dept || '—'), 'المحطة: ' + (au.station || '—'), 'التاريخ: ' + (au.date || '—'), 'رقم التقرير: ' + (au.report || '—'),
-      'المدقق: ' + (names[au.by] || '—'), 'الدرجة: ' + (c.score ?? '—') + ' (' + (c.r ? TX.ar.rt[c.r] : '—') + ')', 'عدد الملاحظات: ' + r.n + '، منها عالية الخطورة: ' + r.c,
+      'المدقق: ' + (audName(au) || '—'), 'الدرجة: ' + (c.score ?? '—') + ' (' + (c.r ? TX.ar.rt[c.r] : '—') + ')', 'عدد الملاحظات: ' + r.n + '، منها عالية الخطورة: ' + r.c,
       'المعدات: ' + c.assets + '، منها أصول عالية الأهمية: ' + c.by[3].n, '',
       'الملف المرفق جاهز للإرسال للإدارة الجغرافية لتصحيح الملاحظات، وصور الملاحظات مدرجة داخل الملف.'].join('\n');
     await mcp.callTool('Gmail', 'send_message', {to: [REPORT_TO], subject: `تدقيق ميداني مكتمل - ${au.station || ''} - ${au.date || ''} (${r.n} ملاحظة، ${r.c} عالية الخطورة)`, body, attachments: [att]}, {cache: false});
@@ -931,6 +950,12 @@ document.addEventListener('click', e => {
     $('#sheet').innerHTML = ''; ids.forEach(id => delete audits[id]); view.sel = null; home();
     Promise.all(ids.map(id => db.doc('audits/' + id).delete().catch(() => { fails++; }))).then(() => toast(fails ? t('delFail') : t('delDone')(ids.length))); return; }
   if (b.id === 'new') return newAudit();
+  if (b.id === 'ownOff') { ownerDev = false; lsS('qc-owner', null); view.sel = null; return home(); }
+  if (b.id === 'ownOn') { const o = document.createElement('div'); o.className = 'sheet';
+    o.innerHTML = `<div class="in" role="dialog" aria-labelledby="ownh"><h2 id="ownh" style="margin:0 0 6px">${t('ownQ')}</h2><p class="note" style="margin:0 0 10px">${t('ownP')}</p><input id="owni" type="password" autocomplete="off" autocapitalize="characters"><p class="note" id="owne" style="color:var(--bad);min-height:1.2em;margin:6px 0 0"></p><div class="fl" style="margin-top:8px"><button class="pri" id="ownok" style="flex:1">${t('ownGo')}</button><button class="ghost" id="ownx">${t('cancel')}</button></div></div>`;
+    document.body.appendChild(o); const inp = o.querySelector('#owni'); setTimeout(() => inp.focus(), 50);
+    const ok = async () => { let good = false; try { good = await ownCheck(inp.value); } catch (e) {} if (!good) { o.querySelector('#owne').textContent = t('ownBad'); inp.select(); return; } ownerDev = true; lsS('qc-owner', OWN_K.h); o.remove(); home(); };
+    o.querySelector('#ownok').onclick = ok; inp.onkeydown = e => { if (e.key === 'Enter') ok(); }; o.querySelector('#ownx').onclick = () => o.remove(); return; }
   if (d.go === 'home') { flush(); cur = null; return go({v: 'home'}); }
   if (d.go === 'audit') { flush(); return go({v: 'audit', id: cur.id}); }
   if (d.asset) return go({v: 'asset', id: cur.id, k: d.asset});
